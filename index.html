@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ganesh Prasath S — Social Media Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B0E14;
+    --panel:#141826;
+    --panel-2:#1B2032;
+    --coral:#FF5A5F;
+    --amber:#FFB84C;
+    --violet:#8B5CF6;
+    --text:#F5F3EF;
+    --muted:#9AA1B2;
+    --border: rgba(255,255,255,0.09);
+    --grad: linear-gradient(90deg, var(--coral), var(--amber));
+    --grad2: linear-gradient(135deg, var(--violet), var(--coral));
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--text);
+    font-family:'Work Sans', sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--coral); color:var(--ink);}
+  a{color:inherit; text-decoration:none;}
+
+  .noise{
+    position:fixed; inset:0; pointer-events:none; z-index:1;
+    background-image: radial-gradient(circle at 20% 20%, rgba(139,92,246,0.10), transparent 40%),
+                       radial-gradient(circle at 85% 10%, rgba(255,90,95,0.12), transparent 45%),
+                       radial-gradient(circle at 50% 90%, rgba(255,184,76,0.08), transparent 45%);
+  }
+
+  .wrap{max-width:1080px; margin:0 auto; padding:0 28px; position:relative; z-index:2;}
+
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter:blur(12px);
+    background:rgba(11,14,20,0.75);
+    border-bottom:1px solid var(--border);
+  }
+  .navbar{display:flex; align-items:center; justify-content:space-between; padding:16px 28px; max-width:1080px; margin:0 auto;}
+  .brand{font-family:'Anton', sans-serif; letter-spacing:0.5px; font-size:18px;}
+  .navlinks{display:flex; gap:24px; font-size:14px; color:var(--muted);}
+  .navlinks a:hover{color:var(--text);}
+  .navlinks{display:none;}
+  @media(min-width:720px){ .navlinks{display:flex;} }
+
+  /* HERO */
+  .hero{
+    padding:88px 0 60px;
+    position:relative;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--amber);
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:22px;
+  }
+  .eyebrow::before{content:''; width:26px; height:1px; background:var(--amber);}
+  h1.name{
+    font-family:'Anton', sans-serif;
+    font-weight:400;
+    font-size:clamp(42px, 9vw, 84px);
+    line-height:0.98;
+    letter-spacing:0.5px;
+    text-transform:uppercase;
+  }
+  h1.name.straight{
+    white-space:nowrap;
+    font-size:clamp(24px, 7.2vw, 72px);
+  }
+  @media(max-width:380px){
+    h1.name.straight{ font-size:22px; }
+  }
+  .role-line{
+    font-family:'Anton', sans-serif;
+    font-weight:400;
+    text-transform:uppercase;
+    font-size:clamp(20px, 4.4vw, 40px);
+    line-height:1;
+    margin-top:6px;
+    background:var(--grad);
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+  }
+  .exp-badges{
+    display:flex; flex-wrap:wrap; gap:12px;
+    margin-top:24px;
+  }
+  .exp-badge{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    padding:9px 16px;
+    border:1px solid var(--border);
+    border-radius:100px;
+    color:var(--muted);
+    background:var(--panel);
+  }
+  .exp-badge strong{
+    color:var(--amber);
+    font-size:15px;
+    margin-right:5px;
+  }
+  .tagline{
+    margin-top:20px;
+    font-size:17px;
+    max-width:560px;
+    color:#D8D5CE;
+  }
+  .hero-cta{
+    margin-top:34px;
+    display:flex; gap:14px; flex-wrap:wrap;
+  }
+  .btn{
+    padding:13px 24px;
+    border-radius:100px;
+    font-weight:600;
+    font-size:14.5px;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .btn-primary{
+    background:var(--grad);
+    color:#161016;
+  }
+  .btn-outline{
+    border:1px solid var(--border);
+    color:var(--text);
+  }
+  .btn:hover{ transform:translateY(-2px); box-shadow:0 10px 30px rgba(255,90,95,0.18); }
+
+  /* STAT TICKER — signature element */
+  .stat-strip{
+    margin-top:64px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    border:1px solid var(--border);
+    border-radius:18px;
+    overflow:hidden;
+    background:linear-gradient(180deg, var(--panel), var(--panel-2));
+  }
+  .stat{
+    padding:26px 20px;
+    border-right:1px solid var(--border);
+    position:relative;
+  }
+  .stat:last-child{border-right:none;}
+  .stat-num{
+    font-family:'JetBrains Mono', monospace;
+    font-weight:700;
+    font-size:clamp(24px,4.4vw,36px);
+    background:var(--grad2);
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+  }
+  .stat-label{
+    margin-top:6px;
+    font-size:12.5px;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:1px;
+  }
+  @media(max-width:640px){
+    .stat-strip{grid-template-columns:1fr;}
+    .stat{border-right:none; border-bottom:1px solid var(--border);}
+    .stat:last-child{border-bottom:none;}
+  }
+
+  /* SECTION GENERIC */
+  section{padding:80px 0; scroll-margin-top:90px;}
+  footer{scroll-margin-top:90px;}
+  .sec-head{margin-bottom:40px;}
+  .sec-num{
+    font-family:'JetBrains Mono', monospace;
+    color:var(--coral);
+    font-size:13px;
+    letter-spacing:2px;
+  }
+  h2.sec-title{
+    font-family:'Anton', sans-serif;
+    font-weight:400;
+    text-transform:uppercase;
+    font-size:clamp(26px, 4.5vw, 40px);
+    margin-top:8px;
+  }
+
+  /* ABOUT */
+  .about-text{font-size:17.5px; max-width:700px; color:#E4E1DA;}
+  .about-text strong{color:var(--amber); font-weight:600;}
+
+  /* TIMELINE */
+  .timeline{position:relative; padding-left:28px; border-left:2px solid var(--border);}
+  .tl-item{position:relative; padding-bottom:46px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-dot{
+    position:absolute; left:-35px; top:4px;
+    width:14px; height:14px; border-radius:50%;
+    background:var(--grad);
+    box-shadow:0 0 0 4px var(--ink), 0 0 0 5px var(--border);
+  }
+  .tl-date{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px; color:var(--amber); letter-spacing:1px;
+  }
+  .tl-role{font-size:20px; font-weight:700; margin-top:6px;}
+  .tl-org{color:var(--muted); font-size:14.5px; margin-top:2px;}
+  .tl-list{margin-top:14px; padding-left:18px; color:#D8D5CE; font-size:15px;}
+  .tl-list li{margin-bottom:7px;}
+  .tl-list li::marker{color:var(--coral);}
+
+  /* ACHIEVEMENTS */
+  .ach-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:18px;}
+  @media(max-width:700px){ .ach-grid{grid-template-columns:1fr;} }
+  .ach-card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:26px;
+    position:relative;
+    overflow:hidden;
+  }
+  .ach-card::before{
+    content:'';
+    position:absolute; top:0; left:0; width:4px; height:100%;
+    background:var(--grad2);
+  }
+  .ach-highlight{
+    font-family:'JetBrains Mono', monospace;
+    font-weight:700;
+    font-size:22px;
+    background:var(--grad);
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+    display:block;
+    margin-bottom:8px;
+  }
+  .ach-card p{color:#D8D5CE; font-size:14.5px;}
+  a.ach-card{display:block; cursor:pointer; transition:transform .18s, border-color .18s;}
+  a.ach-card:hover{ transform:translateY(-3px); border-color:var(--coral); }
+  .ach-cta{
+    display:inline-block;
+    margin-top:14px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    color:var(--amber);
+    letter-spacing:0.5px;
+  }
+
+  /* SKILLS */
+  .skill-cols{display:grid; grid-template-columns:1fr 1fr; gap:40px;}
+  @media(max-width:700px){ .skill-cols{grid-template-columns:1fr;} }
+  .tag-cloud{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px;}
+  .tag{
+    padding:8px 16px;
+    border:1px solid var(--border);
+    border-radius:100px;
+    font-size:13.5px;
+    color:#E4E1DA;
+    background:var(--panel);
+    transition:border-color .15s, color .15s;
+  }
+  .tag:hover{ border-color:var(--coral); color:var(--amber); }
+  .tool-group{margin-bottom:20px;}
+  .tool-group h4{
+    font-size:12.5px; text-transform:uppercase; letter-spacing:1.5px;
+    color:var(--muted); margin-bottom:10px; font-weight:600;
+  }
+
+  /* AWARDS */
+  .award-card{
+    display:flex; gap:18px;
+    padding:22px 0;
+    border-top:1px solid var(--border);
+  }
+  .award-card:last-child{border-bottom:1px solid var(--border);}
+  .award-icon{
+    font-family:'Anton', sans-serif;
+    font-size:26px;
+    background:var(--grad);
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+    flex-shrink:0;
+  }
+  .award-text strong{display:block; margin-bottom:4px; font-size:15.5px;}
+  .award-text span{color:var(--muted); font-size:14px;}
+
+  /* EDUCATION / LANG */
+  .meta-grid{display:grid; grid-template-columns:1fr 1fr; gap:30px;}
+  @media(max-width:700px){ .meta-grid{grid-template-columns:1fr;} }
+  .meta-card{background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:24px;}
+  .meta-card h4{font-size:12.5px; text-transform:uppercase; letter-spacing:1.5px; color:var(--muted); margin-bottom:10px;}
+  .meta-card .big{font-size:18px; font-weight:700;}
+  .meta-card .sub{color:var(--muted); font-size:14px; margin-top:4px;}
+
+  /* CONTACT / FOOTER */
+  footer{
+    padding:80px 0 50px;
+    border-top:1px solid var(--border);
+    text-align:center;
+  }
+  .contact-title{
+    font-family:'Anton', sans-serif;
+    text-transform:uppercase;
+    font-size:clamp(28px,6vw,52px);
+  }
+  .contact-title .grad-text{
+    background:var(--grad2); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  }
+  .contact-links{
+    margin-top:32px;
+    display:flex; flex-wrap:wrap; justify-content:center; gap:14px;
+  }
+  .clink{
+    padding:14px 24px;
+    border:1px solid var(--border);
+    border-radius:100px;
+    font-size:14.5px;
+    display:flex; align-items:center; gap:8px;
+    transition:all .18s;
+  }
+  .clink:hover{ border-color:var(--coral); background:rgba(255,90,95,0.08); transform:translateY(-2px); }
+  .foot-note{margin-top:50px; color:var(--muted); font-size:13px;}
+
+  .reveal{ opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .reveal{opacity:1; transform:none; transition:none;}
+    .btn:hover{transform:none;}
+  }
+</style>
+</head>
+<body>
+<div class="noise"></div>
+
+<header class="nav">
+  <div class="navbar">
+    <div class="brand">GP<span style="color:var(--coral);">.</span></div>
+    <nav class="navlinks">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="eyebrow">Chennai, India · Available for opportunities</div>
+    <h1 class="name straight">GANESH PRASATH S</h1>
+    <div class="role-line grad-text">Social Media Manager</div>
+    <div class="exp-badges">
+      <span class="exp-badge"><strong>4+</strong> Years Total Experience</span>
+      <span class="exp-badge"><strong>3+</strong> Years Digital Media Experience</span>
+    </div>
+    <p class="tagline">Digital campaign strategist who grows public-figure and political accounts through organic content and data-led decisions — with a track record that includes a full-sweep election result.</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn btn-primary">Get in touch</a>
+      <a href="https://www.instagram.com/thinklike_periyar?igsh=ajM3N3dhbG1wMzV4" target="_blank" rel="noopener" class="btn btn-outline">Instagram ↗</a>
+      <a href="https://youtube.com/@arasiyaltrollz?si=fWyk-zWlvsW_zZvS" target="_blank" rel="noopener" class="btn btn-outline">YouTube ↗</a>
+      <a href="https://www.linkedin.com/in/ganesh-prasath-33809a248" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn ↗</a>
+    </div>
+
+    <div class="stat-strip reveal">
+      <div class="stat">
+        <div class="stat-num" data-target="75" data-suffix="K">0</div>
+        <div class="stat-label">Peak avg. followers / account</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" data-target="6" data-suffix="M+">0</div>
+        <div class="stat-label">Organic impressions generated</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" data-target="25" data-suffix="M+">0</div>
+        <div class="stat-label">Reach on a single account</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="sec-head reveal">
+      <div class="sec-num">01 / About</div>
+      <h2 class="sec-title">The short version</h2>
+    </div>
+    <p class="about-text reveal">
+      Creative social media manager with <strong>3+ years</strong> managing platforms for MPs, MLAs, ministers, and public representatives. I plan campaigns, build content strategy, and read the analytics closely enough to know what to do next — <strong>organic growth</strong>, not paid tricks, is the whole game. Based in Vadapalani, Chennai.
+    </p>
+  </section>
+
+  <section id="experience">
+    <div class="sec-head reveal">
+      <div class="sec-num">02 / Experience</div>
+      <h2 class="sec-title">Career timeline</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-date">JUL 2023 — JUN 2026</div>
+        <div class="tl-role">Social Media Manager</div>
+        <div class="tl-org">Populus Empowerment Network Pvt. Ltd, Chennai</div>
+        <ul class="tl-list">
+          <li>Managed social media accounts for MPs, MLAs, ministers, and public representatives</li>
+          <li>Planned and executed digital campaigns to increase audience reach and engagement</li>
+          <li>Trained leaders on Facebook, Instagram, X (Twitter), and YouTube</li>
+          <li>Monitored campaign performance and optimized content using social media analytics</li>
+          <li>Coordinated with content, design, and video teams for successful campaign execution</li>
+        </ul>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-date">DEC 2022 — JUN 2023</div>
+        <div class="tl-role">Software QA Analyst</div>
+        <div class="tl-org">CBlaze Infotech Pvt Ltd, Chennai</div>
+        <ul class="tl-list">
+          <li>Performed manual & automated testing, test case creation, and defect reporting</li>
+          <li>Improved application stability through systematic validation and issue resolution</li>
+        </ul>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-date">JUN 2022 — OCT 2022</div>
+        <div class="tl-role">Digital Marketing Executive — Product Promotion</div>
+        <div class="tl-org">Cipla Pharmaceutical Ltd</div>
+        <ul class="tl-list">
+          <li>Executed email & WhatsApp campaigns for healthcare professionals</li>
+          <li>Created high-quality digital communication highlighting product benefits</li>
+          <li>Improved doctor engagement through structured update cycles & performance tracking</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="achievements">
+    <div class="sec-head reveal">
+      <div class="sec-num">03 / Key Achievements</div>
+      <h2 class="sec-title">Numbers that moved</h2>
+    </div>
+    <div class="ach-grid">
+      <div class="ach-card reveal">
+        <span class="ach-highlight">55K – 75K followers</span>
+        <p>Scaled 5 social media accounts to this average follower range within just 6.5 months of organic growth work.</p>
+      </div>
+      <div class="ach-card reveal">
+        <span class="ach-highlight">6M+ impressions</span>
+        <p>Generated over 6 million organic impressions across multiple platforms through content and engagement strategy.</p>
+      </div>
+      <a href="https://youtube.com/@arasiyaltrollz?si=fWyk-zWlvsW_zZvS" target="_blank" rel="noopener" class="ach-card reveal ach-link">
+        <span class="ach-highlight">@dmkbloods → 72K+</span>
+        <p>Grew the account to 72K+ followers and 25M+ reach/insights through strategic content planning.</p>
+        <span class="ach-cta">See sample work · YouTube ↗</span>
+      </a>
+      <a href="https://www.instagram.com/thinklike_periyar?igsh=ajM3N3dhbG1wMzV4" target="_blank" rel="noopener" class="ach-card reveal ach-link">
+        <span class="ach-highlight">ThinkLike_Periyar → 15K+</span>
+        <p>Grew the account to 15K+ followers and 13M+ reach/insights through strategic content planning.</p>
+        <span class="ach-cta">View on Instagram ↗</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="sec-head reveal">
+      <div class="sec-num">04 / Skills & Tools</div>
+      <h2 class="sec-title">What I work with</h2>
+    </div>
+    <div class="skill-cols">
+      <div class="reveal">
+        <h4 style="color:var(--muted); text-transform:uppercase; font-size:12.5px; letter-spacing:1.5px; margin-bottom:14px;">Core Skills</h4>
+        <div class="tag-cloud">
+          <span class="tag">Social Media Management</span>
+          <span class="tag">Digital Campaign Management</span>
+          <span class="tag">Team Leadership</span>
+          <span class="tag">Organic Growth</span>
+          <span class="tag">Digital Branding</span>
+          <span class="tag">Influencer Coordination</span>
+          <span class="tag">YouTube Channel Growth</span>
+          <span class="tag">Content Strategy</span>
+          <span class="tag">Data Analysis & Reporting</span>
+          <span class="tag">Social Media Analytics</span>
+          <span class="tag">Stakeholder Coordination</span>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="tool-group">
+          <h4>Social Media Platforms</h4>
+          <div class="tag-cloud">
+            <span class="tag">Sprout Social</span>
+            <span class="tag">SocialPilot</span>
+            <span class="tag">Meta Business Suite</span>
+          </div>
+        </div>
+        <div class="tool-group">
+          <h4>Content & Creative</h4>
+          <div class="tag-cloud">
+            <span class="tag">Canva</span>
+            <span class="tag">Inshot</span>
+            <span class="tag">Capcut</span>
+          </div>
+        </div>
+        <div class="tool-group">
+          <h4>Analytics, SEO & Productivity</h4>
+          <div class="tag-cloud">
+            <span class="tag">Google Analytics</span>
+            <span class="tag">WhatsApp CRM</span>
+            <span class="tag">Google Sheets (Adv.)</span>
+            <span class="tag">Keyword Research</span>
+            <span class="tag">On-Page SEO</span>
+            <span class="tag">MS Office</span>
+            <span class="tag">Google Workspace</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="awards">
+    <div class="sec-head reveal">
+      <div class="sec-num">05 / Recognition</div>
+      <h2 class="sec-title">Awards</h2>
+    </div>
+    <div class="reveal">
+      <div class="award-card">
+        <div class="award-icon">01</div>
+        <div class="award-text">
+          <strong>Organic Growth Recognition — PEN, 2024</strong>
+          <span>Recognized by Populus Empowerment Network for achieving 25K followers through organic social media growth strategies.</span>
+        </div>
+      </div>
+      <div class="award-card">
+        <div class="award-icon">02</div>
+        <div class="award-text">
+          <strong>Campaign Excellence Award — PEN, 2024</strong>
+          <span>Awarded for contributing to the successful 40/40 victory in the Tamil Nadu Lok Sabha Election 2024.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="sec-head reveal">
+      <div class="sec-num">06 / Background</div>
+      <h2 class="sec-title">Education & Languages</h2>
+    </div>
+    <div class="meta-grid">
+      <div class="meta-card reveal">
+        <h4>Education</h4>
+        <div class="big">BSc Computer Science</div>
+        <div class="sub">Shree Raghavendra College of Arts and Science · 2022 · 85%</div>
+      </div>
+      <div class="meta-card reveal">
+        <h4>Languages</h4>
+        <div class="big">Tamil <span style="color:var(--muted); font-weight:400;">— Native</span></div>
+        <div class="big" style="margin-top:6px;">English <span style="color:var(--muted); font-weight:400;">— Professional</span></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="contact-title reveal">Let's grow the<br><span class="grad-text">next account.</span></div>
+    <div class="contact-links reveal">
+      <a href="tel:+919345600445" class="clink">📞 +91 93456 00445</a>
+      <a href="mailto:prasathsiddu08@gmail.com" class="clink">✉️ prasathsiddu08@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ganesh-prasath-33809a248" target="_blank" class="clink">🔗 LinkedIn</a>
+      <span class="clink">📍 Vadapalani, Chennai</span>
+    </div>
+    <div class="foot-note">Ganesh Prasath S — Social Media Manager</div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.15});
+  revealEls.forEach(el=>io.observe(el));
+
+  // Count-up stats
+  const statEls = document.querySelectorAll('.stat-num');
+  const statIO = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        const el = entry.target;
+        const target = parseFloat(el.dataset.target);
+        const suffix = el.dataset.suffix || '';
+        let cur = 0;
+        const step = Math.max(target/40, 0.5);
+        const tick = ()=>{
+          cur += step;
+          if(cur >= target){ el.textContent = target + suffix; }
+          else { el.textContent = Math.floor(cur) + suffix; requestAnimationFrame(tick); }
+        };
+        tick();
+        statIO.unobserve(el);
+      }
+    });
+  }, {threshold:0.4});
+  statEls.forEach(el=>statIO.observe(el));
+</script>
+
+</body>
+</html>
